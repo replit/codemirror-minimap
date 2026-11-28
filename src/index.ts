@@ -144,8 +144,6 @@ const minimapClass = ViewPlugin.fromClass(
         return;
       }
 
-      this.text.beforeDraw();
-
       this.updateBoxShadow();
 
       this.dom.style.width = this.getWidth() + "px";
