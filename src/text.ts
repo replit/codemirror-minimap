@@ -277,7 +277,9 @@ export class TextState extends LineBasedState<Array<TagSpan>> {
   }
 
   public beforeDraw() {
-    this._fontInfoMap.clear(); // TODO: Confirm this worked for theme changes or get rid of it because it's slow
+    // Font information is cached by syntax-highlight class and invalidated when
+    // the editor theme changes in updateImpl(). Keeping the cache across draws
+    // avoids creating and measuring temporary DOM nodes on every render.
   }
 
   public drawLine(ctx: DrawContext, lineNumber: number) {
