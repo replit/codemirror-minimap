@@ -277,12 +277,6 @@ export class TextState extends LineBasedState<Array<TagSpan>> {
     };
   }
 
-  public beforeDraw() {
-    // Font information is cached by syntax-highlight class and invalidated when
-    // the editor theme changes in updateImpl(). Keeping the cache across draws
-    // avoids creating and measuring temporary DOM nodes on every render.
-  }
-
   public drawLine(ctx: DrawContext, lineNumber: number) {
     const line = this.get(lineNumber);
     if (!line) {
