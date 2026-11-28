@@ -1,3 +1,9 @@
+## Unreleased
+
+### Performance
+
+Reuse cached syntax-highlight font metrics across minimap renders instead of clearing the cache before every draw. The cache is invalidated when the editor theme changes.
+
 ## 0.5.1 (2023-10-25)
 
 ### Bug fixes
