@@ -73,9 +73,10 @@ export class TextState extends LineBasedState<Array<TagSpan>> {
     /* Store display text setting for rendering */
     this._displayText = state.facet(Config).displayText;
 
-    /* If class list has changed, clear and recalculate the font info map */
+    /* If class list has changed, clear cached font info and save the new theme. */
     if (this.themeChanged()) {
       this._fontInfoMap.clear();
+      this._themeClasses = new Set(this.view.dom.classList.values());
     }
 
     /* Incrementally parse the tree based on previous tree + changes */
@@ -276,10 +277,6 @@ export class TextState extends LineBasedState<Array<TagSpan>> {
     };
   }
 
-  public beforeDraw() {
-    this._fontInfoMap.clear(); // TODO: Confirm this worked for theme changes or get rid of it because it's slow
-  }
-
   public drawLine(ctx: DrawContext, lineNumber: number) {
     const line = this.get(lineNumber);
     if (!line) {
@@ -385,7 +382,6 @@ export class TextState extends LineBasedState<Array<TagSpan>> {
   private themeChanged(): boolean {
     const previous = this._themeClasses;
     const now = new Set(this.view.dom.classList.values());
-    this._themeClasses = now;
 
     if (!previous) {
       return true;
